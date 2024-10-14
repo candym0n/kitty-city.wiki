@@ -7,7 +7,8 @@ You can change which one you are using in the settings modal.
 There are two different types of things that you can build; roads and buildings.
 This page will give a in depth explanation as to how building works in Kitty City.
 
-# Drag and DropDrag and drop involves a `mousedown` event on the button within the build menu corresponding to the building you want to build, followed by a `mouseup` event on your city where you want to build the building. The building on the dashboard will disappear 
+# Drag and Drop
+Drag and drop involves a `mousedown` event on the button within the build menu corresponding to the building you want to build, followed by a `mouseup` event on your city where you want to build the building. The building on the dashboard will disappear 
 
 Written in pseudo-code:
 ```
