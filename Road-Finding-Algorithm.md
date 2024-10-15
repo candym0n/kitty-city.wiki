@@ -18,4 +18,17 @@ Steps 1 and 3 are easy, so I will not cover them. Believe it or not, step 2 is t
 Now steps 2 and 3 are pretty easy, so the hardest thing that we have left to implement is step 1.
 
 # Finding connected buildings
-The basic idea for this algorithm is that we will look at every building on the road
+The basic idea for this algorithm is that we will look at every building on the road and check if they are special. Then we well add to this array "alreadyFoundRoads". Important note that the array alreadyFoundRoads cannot carry over to roads that led to it, as covered in [Issue #3](https://github.com/candym0n/kitty-city/issues/3).
+
+Here it is in psuedo-code:
+```
+method findBuildings(building) {
+  For every road connected to this building {
+    If we have already checked this road then return
+    If the other building on this road is special, add it
+    Find all of the special buildings connected to this building (using recursion)
+  }
+}
+```
+
+There are some more technical steps, and if you want the full implementation then you can refer to [this function](https://github.com/candym0n/kitty-city/blob/d41570389ce31ec25eafbdd10180e6476e2723d7/frontend/scripts/buildings/roadprofit.js#L58), but the same idea still stays.
