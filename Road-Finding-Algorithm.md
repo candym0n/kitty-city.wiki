@@ -20,7 +20,7 @@ Now steps 2 and 3 are pretty easy, so the hardest thing that we have left to imp
 # Finding connected buildings
 The basic idea for this algorithm is that we will look at every building on the road and check if they are special. Then we well add to this array "alreadyFoundRoads". Important note that the array alreadyFoundRoads cannot carry over to roads that led to it, as covered in [Issue #3](https://github.com/candym0n/kitty-city/issues/3).
 
-Here it is in psuedo-code:
+Here it is in pseudo-code:
 ```
 method findBuildings(building) {
   For every road connected to this building {
@@ -31,4 +31,7 @@ method findBuildings(building) {
 }
 ```
 
-There are some more technical steps, and if you want the full implementation then you can refer to [this function](https://github.com/candym0n/kitty-city/blob/d41570389ce31ec25eafbdd10180e6476e2723d7/frontend/scripts/buildings/roadprofit.js#L58), but the same idea still stays.
+# Caching
+Of course, recalculating the connected buildings every single time a cat walks across the road is very slow, so caching was implemented. Every time a new building is created or destroyed, that information is propagated through every connected road (including distant reaches) and all of their caches are marked 'dirty'. Now, the connected buildings list (cache) is only updated when a cat walks across it and the cache is marked dirty. This way, if the player has a very large city and does not make any changes, it will run smoothly.
+
+There are some more technical steps, and if you want the full implementation then you can refer to [this function](https://github.com/candym0n/kitty-city/blob/f5ae33b4b3f27f9ea1886671af54bc575d3604e9/frontend/scripts/buildings/road.js#L56), but the same ideas apply.
